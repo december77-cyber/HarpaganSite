@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Sklep Browar Harpagan - Kup Piwo Rzemieślnicze</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#f97316", // Orange accent as requested
+            "background-light": "#ffffff",
+            "background-dark": "#0f172a", // Dark slate for dark mode
+            "surface-light": "#f3f4f6",
+            "surface-dark": "#1e293b",
+            "text-main-light": "#111827",
+            "text-main-dark": "#f9fafb",
+          },
+          fontFamily: {
+            display: ["Anton", "sans-serif"],
+            body: ["Inter", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0.5rem",
+          },
+          animation: {
+            'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+          },
+          keyframes: {
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          },
+          backgroundImage: {
+            "grunge-pattern": "url('https://www.transparenttextures.com/patterns/black-felt.png')",
+          }
+        },
+      },
+
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+
+    .hero-text-shadow {
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-text-container {
+      perspective: 1000px;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-15px) rotate(1deg);
+      }
+
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+    }
+
+    .floating-can {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .bottle-shadow {
+      filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.25));
+    }
+
+    .glass-panel {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .light-glass-panel {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+  </style>
+</head>
+
+<body
+  class="font-body bg-background-light dark:bg-background-dark text-text-main-light dark:text-text-main-dark transition-colors duration-300">
+  <!-- Navbar (Copied from code.html, SKLEP highlighted) -->
+  <nav
+    class="fixed w-full z-50 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <div class="flex-shrink-0 flex items-center gap-2">
+          <a href="code.html">
+            <img src="https://assets.untappd.com/site/brewery_logos/brewery-330806_5ff52.jpeg" alt="Browar Harpagan"
+              class="h-12 w-auto object-contain mix-blend-multiply dark:mix-blend-screen grayscale" />
+          </a>
+        </div>
+        <div class="hidden md:flex space-x-8 items-center">
+          <a class="text-sm font-medium hover:text-primary transition-colors" href="code.html">BROWAR</a>
+          <a class="text-sm font-medium hover:text-primary transition-colors" href="#">RESTAURACJA</a>
+          <!-- SKLEP is active -->
+          <a class="text-sm font-bold text-primary transition-colors" href="code-shop.html">SKLEP</a>
+          <a class="text-sm font-medium hover:text-primary transition-colors" href="#">KONTAKT</a>
+          <span class="w-px h-4 bg-gray-300 dark:bg-gray-700"></span>
+          <a class="text-xs font-bold text-primary" href="#">PL</a>
+          <a class="text-xs font-medium text-gray-400 hover:text-gray-600 dark:hover:text-gray-200" href="#">UKR</a>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="code-cart.html"
+            class="relative text-gray-800 dark:text-white hover:text-primary transition-colors focus:outline-none block">
+            <span class="material-icons">shopping_bag</span>
+            <span
+              class="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">2</span>
+          </a>
+          <button class="md:hidden text-gray-800 dark:text-white hover:text-primary focus:outline-none">
+            <span class="material-icons">menu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Shop Hero Section -->
+  <header
+    class="relative w-full flex flex-col items-center justify-center overflow-hidden pt-24 pb-0 bg-[#faf9f6] dark:bg-[#0a0f1c] transition-colors duration-300">
+    <div
+      class="absolute inset-0 opacity-5 bg-[url('https://www.transparenttextures.com/patterns/black-felt.png')] pointer-events-none dark:opacity-10 dark:invert">
+    </div>
+
+    <!-- Gradient to soften the gap/transition to the filter section -->
+    <div
+      class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-surface-light dark:from-surface-dark to-transparent z-0 pointer-events-none">
+    </div>
+
+    <!-- Background text perfectly centered in the container, nudged up 5px -->
+    <div
+      class="absolute inset-0 flex items-center justify-center z-0 select-none overflow-hidden hero-text-container pointer-events-none -translate-y-[5px]">
+      <h1
+        class="text-[24vw] xl:text-[22vw] 2xl:text-[20vw] leading-[0.8] font-display font-black text-center text-[#e5e5e5] dark:text-[#1e293b] whitespace-nowrap transform scale-y-125 transition-colors duration-300">
+        HARPAGAN
+        <div>CRAFT BEER</div>
+      </h1>
+    </div>
+
+    <!-- Can positioned to center completely over the text and drastically negative bottom margin to kill the gap -->
+    <!-- Using negative translation to visually shift the can up onto the text center without affecting flow -->
+    <div
+      class="relative z-10 flex flex-col items-center text-center -mt-[80px] md:-mt-[120px] lg:-mt-[160px] -mb-[180px] md:-mb-[320px] lg:-mb-[380px] -translate-y-8 md:-translate-y-16 lg:-translate-y-24">
+      <div class="relative floating-can w-[332px] md:w-[520px] lg:w-[624px] aspect-[2/5]">
+        <div
+          class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[80%] bg-primary/20 blur-3xl rounded-full">
+        </div>
+        <a href="code-product.html" class="block w-full h-full relative z-10">
+          <img alt="Imbryczek Destrukcji Beer Can"
+            class="w-full h-full object-contain drop-shadow-2xl filter contrast-110 cursor-pointer transition-transform hover:scale-105"
+            src="imbryczek_can.png" />
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Filters Section -->
+  <section
+    class="sticky top-20 z-40 bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 py-4 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+        <div class="flex space-x-2 overflow-x-auto pb-2 sm:pb-0 scrollbar-hide w-full">
+          <button
+            class="px-5 py-2 rounded-full bg-text-main-light dark:bg-white text-white dark:text-black text-sm font-bold whitespace-nowrap hover:bg-primary dark:hover:bg-primary hover:text-white dark:hover:text-white transition-colors shadow-md">Wszystko</button>
+          <button
+            class="px-5 py-2 rounded-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 text-sm font-medium whitespace-nowrap hover:border-primary hover:text-primary transition-colors">Jasne</button>
+          <button
+            class="px-5 py-2 rounded-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 text-sm font-medium whitespace-nowrap hover:border-primary hover:text-primary transition-colors">Ciemne</button>
+          <button
+            class="px-5 py-2 rounded-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 text-sm font-medium whitespace-nowrap hover:border-primary hover:text-primary transition-colors">IPA
+            / APA</button>
+          <button
+            class="px-5 py-2 rounded-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 text-sm font-medium whitespace-nowrap hover:border-primary hover:text-primary transition-colors">Bezalkoholowe</button>
+          <button
+            class="px-5 py-2 rounded-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 text-sm font-medium whitespace-nowrap hover:border-primary hover:text-primary transition-colors">Szkło
+            i Gadżety</button>
+        </div>
+        <!-- Sort dropdown (desktop only for simplicity) -->
+        <div class="hidden lg:flex items-center ml-4 shrink-0">
+          <span class="text-sm text-gray-500 mr-2 flex items-center"><span
+              class="material-icons text-sm mr-1">sort</span> Sortuj:</span>
+          <select
+            class="bg-transparent border-none text-sm font-medium text-text-main-light dark:text-text-main-dark focus:ring-0 cursor-pointer">
+            <option>Polecane</option>
+            <option>Cena: Od najniższej</option>
+            <option>Cena: Od najwyższej</option>
+            <option>Nowości</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Grid Section -->
+  <section class="py-16 bg-background-light dark:bg-background-dark min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+
+        <!-- Product 1: Bestseller (Repeated from landing page for consistency) -->
+        <div
+          class="group relative rounded-2xl light-glass-panel dark:glass-panel p-6 flex flex-col transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:border-primary/50 opacity-0 animate-fade-in-up"
+          style="animation-delay: 0.1s;">
+          <div class="absolute top-4 left-4 z-20">
+            <span
+              class="bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-sm uppercase tracking-wider">Bestseller</span>
+          </div>
+
+          <div class="relative h-64 mb-6 flex items-center justify-center overflow-hidden">
+            <div
+              class="absolute w-40 h-40 bg-primary/20 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+            </div>
+            <a href="code-product.html" class="block w-full h-full relative z-10">
+              <img src="imbryczek_bez.png" alt="Ciemne Piwo Bezalkoholowe"
+                class="w-full h-full object-contain bottle-shadow transition-transform duration-700 group-hover:scale-110 group-hover:rotate-3" />
+            </a>
+          </div>
+
+          <div class="flex-1 flex flex-col">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-display text-2xl uppercase leading-tight line-clamp-2">Ciemne Bezalko</h3>
+            </div>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 line-clamp-2 flex-1">
+              Piwo o kawowo-czekoladowych odcieniach palonego słodu w aromacie.
+            </p>
+
+            <div
+              class="flex items-center gap-4 text-xs font-bold text-gray-400 mb-6 border-y border-gray-100 dark:border-gray-800 py-2">
+              <span>0.5% ALK</span>
+              <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+              <span>13 IBU</span>
+              <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+              <span>7 EKSTRAKT</span>
+            </div>
+
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-display text-2xl">12,<span class="text-lg align-top">00 zł</span></span>
+              <button
+                class="w-10 h-10 rounded-full bg-text-main-light dark:bg-white text-white dark:text-black flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors duration-300 shadow-lg">
+                <span
+                  class="material-icons text-xl z-10 transition-transform duration-300 group-hover:scale-110">add_shopping_cart</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2: New -->
+        <div
+          class="group relative rounded-2xl light-glass-panel dark:glass-panel p-6 flex flex-col transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:border-primary/50 opacity-0 animate-fade-in-up"
+          style="animation-delay: 0.2s;">
+          <div class="absolute top-4 left-4 z-20">
+            <span
+              class="bg-green-600 text-white text-[10px] font-bold px-2 py-1 rounded-sm uppercase tracking-wider">Nowość</span>
+          </div>
+
+          <div class="relative h-64 mb-6 flex items-center justify-center overflow-hidden">
+            <div
+              class="absolute w-40 h-40 bg-primary/20 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+            </div>
+            <!-- Reusing image for demo, user will replace with actual product image -->
+            <img src="imbryczek_bez.png" alt="Harpagan IPA"
+              class="relative z-10 h-full w-auto object-contain bottle-shadow transition-transform duration-700 group-hover:scale-110 group-hover:-rotate-3 hue-rotate-90" />
+          </div>
+
+          <div class="flex-1 flex flex-col">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-display text-2xl uppercase leading-tight line-clamp-2">Harpagan IPA</h3>
+            </div>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 line-clamp-2 flex-1">
+              Klasyczne India Pale Ale z potężną dawką amerykańskich chmieli cytrusowych.
+            </p>
+
+            <div
+              class="flex items-center gap-4 text-xs font-bold text-gray-400 mb-6 border-y border-gray-100 dark:border-gray-800 py-2">
+              <span>6.5% ALK</span>
+              <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+              <span>55 IBU</span>
+              <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+              <span>15 EKSTRAKT</span>
+            </div>
+
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-display text-2xl">16,<span class="text-lg align-top">50 zł</span></span>
+              <button
+                class="w-10 h-10 rounded-full bg-text-main-light dark:bg-white text-white dark:text-black flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors duration-300 shadow-lg">
+                <span
+                  class="material-icons text-xl z-10 transition-transform duration-300 group-hover:scale-110">add_shopping_cart</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div
+          class="group relative rounded-2xl light-glass-panel dark:glass-panel p-6 flex flex-col transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:border-primary/50 opacity-0 animate-fade-in-up"
+          style="animation-delay: 0.3s;">
+
+          <div class="relative h-64 mb-6 flex items-center justify-center overflow-hidden">
+            <div
+              class="absolute w-40 h-40 bg-primary/20 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+            </div>
+            <img src="imbryczek_bez.png" alt="Harpagan Pils"
+              class="relative z-10 h-full w-auto object-contain bottle-shadow transition-transform duration-700 group-hover:scale-110 group-hover:rotate-3 hue-rotate-180" />
+          </div>
+
+          <div class="flex-1 flex flex-col">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-display text-2xl uppercase leading-tight line-clamp-2">Rzemieślniczy Pils</h3>
+            </div>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 line-clamp-2 flex-1">
+              Rześki, czysty i wyraźnie goryczkowy. Hołd dla tradycji w nowoczesnym wydaniu.
+            </p>
+
+            <div
+              class="flex items-center gap-4 text-xs font-bold text-gray-400 mb-6 border-y border-gray-100 dark:border-gray-800 py-2">
+              <span>4.8% ALK</span>
+              <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+              <span>35 IBU</span>
+              <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+              <span>11 EKSTRAKT</span>
+            </div>
+
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-display text-2xl">10,<span class="text-lg align-top">00 zł</span></span>
+              <button
+                class="w-10 h-10 rounded-full bg-text-main-light dark:bg-white text-white dark:text-black flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors duration-300 shadow-lg">
+                <span
+                  class="material-icons text-xl z-10 transition-transform duration-300 group-hover:scale-110">add_shopping_cart</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div
+          class="group relative rounded-2xl light-glass-panel dark:glass-panel p-6 flex flex-col transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:border-primary/50 opacity-0 animate-fade-in-up"
+          style="animation-delay: 0.4s;">
+
+          <div class="relative h-64 mb-6 flex items-center justify-center overflow-hidden">
+            <div
+              class="absolute w-40 h-40 bg-primary/20 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+            </div>
+            <img src="imbryczek_bez.png" alt="Ciemny Stout"
+              class="relative z-10 h-full w-auto object-contain bottle-shadow transition-transform duration-700 group-hover:scale-110 group-hover:-rotate-3 filter grayscale brightness-50" />
+          </div>
+
+          <div class="flex-1 flex flex-col">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-display text-2xl uppercase leading-tight line-clamp-2">Głęboki Stout</h3>
+            </div>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 line-clamp-2 flex-1">
+              Gęsty i mroczny. Dominują nuty kawy espresso i gorzkiej czekolady.
+            </p>
+
+            <div
+              class="flex items-center gap-4 text-xs font-bold text-gray-400 mb-6 border-y border-gray-100 dark:border-gray-800 py-2">
+              <span>7.2% ALK</span>
+              <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+              <span>40 IBU</span>
+              <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+              <span>18 EKSTRAKT</span>
+            </div>
+
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-display text-2xl">18,<span class="text-lg align-top">00 zł</span></span>
+              <button
+                class="w-10 h-10 rounded-full bg-text-main-light dark:bg-white text-white dark:text-black flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors duration-300 shadow-lg">
+                <span
+                  class="material-icons text-xl z-10 transition-transform duration-300 group-hover:scale-110">add_shopping_cart</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Load More -->
+      <div class="mt-16 text-center opacity-0 animate-fade-in-up" style="animation-delay: 0.6s;">
+        <button
+          class="px-8 py-3 rounded-full border-2 border-primary text-primary font-bold hover:bg-primary hover:text-white transition-colors uppercase tracking-wider">
+          Załaduj Więcej Piw
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Store Banner Section -->
+  <section class="py-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-24 mb-16 relative z-20">
+      <div
+        class="group relative rounded-3xl overflow-hidden shadow-2xl h-[400px] flex flex-col justify-end cursor-pointer">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-10"></div>
+        <img alt="Wnętrze sklepu z piwem - uśmiechnięty pracownik"
+          class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          src="sklep-harpagan.jpg" />
+        <div class="relative z-20 p-10 md:p-16">
+          <h2 class="font-display text-5xl md:text-7xl text-white uppercase tracking-tighter mb-4 hero-text-shadow">
+            SKLEP Z PIWEM
+          </h2>
+          <p
+            class="text-lg text-gray-300 max-w-xl opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+            Odwiedź nasz sklep stacjonarny. Znajdź idealne piwo do rozmowy, zasięgnij porady i odbierz najświeższe
+            puszki prosto z browaru.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (Copied exact translation from code.html) -->
+  <footer class="bg-black text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-gray-800 pb-12 mb-12">
+        <div class="col-span-1">
+          <img src="https://assets.untappd.com/site/brewery_logos/brewery-330806_5ff52.jpeg" alt="Browar Harpagan"
+            class="h-16 w-auto object-contain invert grayscale" />
+        </div>
+        <div class="grid grid-cols-2 gap-8 col-span-2">
+          <ul class="space-y-3">
+            <li><a class="text-sm text-gray-400 hover:text-white transition-colors" href="#">Browar</a>
+            </li>
+            <li><a class="text-sm text-gray-400 hover:text-white transition-colors" href="#">Sklep</a></li>
+            <li><a class="text-sm text-gray-400 hover:text-white transition-colors" href="#">Współpraca</a>
+            </li>
+            <li><a class="text-sm text-gray-400 hover:text-white transition-colors" href="#">Muzeum Piwa</a>
+            </li>
+          </ul>
+          <ul class="space-y-3">
+            <li><a class="text-sm text-gray-400 hover:text-white transition-colors" href="#">Aktualności</a></li>
+            <li><a class="text-sm text-gray-400 hover:text-white transition-colors" href="#">Wydarzenia</a></li>
+            <li><a class="text-sm text-gray-400 hover:text-white transition-colors" href="#">Kontakt</a>
+            </li>
+            <li><a class="text-sm text-gray-400 hover:text-white transition-colors" href="#">Punkty
+                Sprzedaży</a></li>
+          </ul>
+        </div>
+        <div class="col-span-1">
+          <h4 class="font-display text-2xl uppercase mb-4">Aleja Pracy 8,<br />Dniepr</h4>
+          <div class="flex gap-4 mt-6">
+            <a class="w-10 h-10 rounded-full bg-gray-800 text-white flex items-center justify-center hover:bg-primary transition-colors"
+              href="#">
+              <span class="text-sm font-bold">IG</span>
+            </a>
+            <a class="w-10 h-10 rounded-full bg-gray-800 text-white flex items-center justify-center hover:bg-primary transition-colors"
+              href="#">
+              <span class="text-sm font-bold">FB</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-400">
+        <p>Nie sprzedajemy alkoholu nieletnim. Aby wejść na stronę, potwierdź swój wiek.</p>
+        <div class="mt-4 md:mt-0 font-display text-5xl text-white uppercase tracking-tighter opacity-20 select-none">
+          Czy masz już 18 lat?
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Action Buttons -->
+  <div class="fixed bottom-8 right-8 flex flex-col gap-4 z-50">
+    <button
+      class="w-12 h-12 rounded-full bg-surface-dark dark:bg-surface-light text-white dark:text-black shadow-lg flex items-center justify-center hover:scale-110 transition-transform">
+      <span class="material-icons">chat</span>
+    </button>
+    <button
+      class="relative w-12 h-12 rounded-full bg-primary text-white shadow-lg shadow-orange-500/30 flex items-center justify-center hover:scale-110 transition-transform">
+      <span class="material-icons">shopping_bag</span>
+      <span
+        class="absolute top-0 right-0 bg-black text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center border-2 border-primary">2</span>
+    </button>
+  </div>
+
+</body>
+
+</html>

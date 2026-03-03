@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Twój Koszyk - Browar Harpagan</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#f97316", // Harpagan Orange
+                        "background-light": "#ffffff",
+                        "background-dark": "#0f172a",
+                        "surface-light": "#f3f4f6",
+                        "surface-dark": "#1e293b",
+                        "text-main-light": "#111827",
+                        "text-main-dark": "#f9fafb",
+                    },
+                    fontFamily: {
+                        display: ["Anton", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                },
+            },
+        };
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        .bottle-shadow {
+            filter: drop-shadow(0 40px 40px rgba(0, 0, 0, 0.4));
+        }
+
+        .cart-glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body
+    class="font-body bg-[#faf9f6] dark:bg-background-dark text-text-main-light dark:text-text-main-dark transition-colors duration-300 antialiased overflow-x-hidden pt-20">
+
+    <!-- Navbar -->
+    <nav
+        class="fixed top-0 w-full z-50 bg-[#faf9f6]/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <a href="code.html">
+                        <img src="https://assets.untappd.com/site/brewery_logos/brewery-330806_5ff52.jpeg"
+                            alt="Harpagan Brewery"
+                            class="h-12 w-auto object-contain mix-blend-multiply dark:mix-blend-screen grayscale transition-transform hover:scale-105" />
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a class="text-sm font-medium hover:text-primary transition-colors" href="code.html">BROWAR</a>
+                    <a class="text-sm font-medium hover:text-primary transition-colors" href="#">RESTAURACJA</a>
+                    <a class="text-sm font-medium hover:text-primary transition-colors" href="code-shop.html">SKLEP</a>
+                    <a class="text-sm font-medium hover:text-primary transition-colors" href="#">KONTAKT</a>
+                    <span class="w-px h-4 bg-gray-300 dark:bg-gray-700"></span>
+                    <a class="text-xs font-bold text-primary" href="#">PL</a>
+                    <a class="text-xs font-medium text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+                        href="#">UKR</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="md:hidden flex items-center">
+                        <button class="text-gray-800 dark:text-white hover:text-primary focus:outline-none">
+                            <span class="material-icons">menu</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Header -->
+    <header class="bg-white dark:bg-[#0a0f1c] border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 opacity-0 animate-fade-in-up">
+            <h1
+                class="font-display text-5xl md:text-7xl uppercase text-text-main-light dark:text-text-main-dark tracking-tighter">
+                Twój<br />
+                <span class="text-primary">Koszyk</span>
+            </h1>
+        </div>
+    </header>
+
+    <!-- Main Cart Content -->
+    <main class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 min-h-[60vh]">
+        <!-- Subtle noise background -->
+        <div
+            class="absolute inset-0 opacity-5 bg-[url('https://www.transparenttextures.com/patterns/black-felt.png')] pointer-events-none dark:opacity-10 dark:invert z-[-1]">
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16 items-start">
+
+            <!-- Left: Cart Items -->
+            <div class="lg:col-span-2 space-y-6 opacity-0 animate-fade-in-up" style="animation-delay: 0.1s;">
+
+                <!-- Headers -->
+                <div
+                    class="hidden md:grid grid-cols-12 gap-4 pb-4 border-b border-gray-200 dark:border-gray-800 text-sm font-bold text-gray-400 uppercase tracking-wider">
+                    <div class="col-span-6">Produkt</div>
+                    <div class="col-span-3 text-center">Ilość</div>
+                    <div class="col-span-2 text-right">Razem</div>
+                    <div class="col-span-1"></div>
+                </div>
+
+                <!-- Item 1 -->
+                <div
+                    class="grid grid-cols-1 md:grid-cols-12 gap-4 md:items-center py-6 border-b border-gray-200 dark:border-gray-800 group transition-all duration-300 hover:bg-white/50 dark:hover:bg-surface-dark/20 rounded-xl px-4 -mx-4">
+                    <!-- Product Info -->
+                    <div class="col-span-6 flex items-center gap-6">
+                        <div
+                            class="w-24 h-32 flex-shrink-0 bg-surface-light dark:bg-surface-dark rounded-xl flex items-center justify-center p-2 relative overflow-hidden group-hover:shadow-lg transition-all">
+                            <img src="imbryczek_can.png" alt="Imbryczek Destrukcji"
+                                class="h-full w-auto object-contain animate-float" style="animation-delay: 0s;" />
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-1 block">Pale
+                                Ale</span>
+                            <a href="code-product.html"
+                                class="font-display text-2xl uppercase text-text-main-light dark:text-text-main-dark hover:text-primary transition-colors block mb-1">
+                                Imbryczek Destrukcji
+                            </a>
+                            <p class="text-sm text-gray-500">Puszka 500ml</p>
+                            <p class="text-lg font-bold mt-2 md:hidden">16,00 zł</p>
+                        </div>
+                    </div>
+
+                    <!-- Quantity Adjuster -->
+                    <div class="col-span-3 flex md:justify-center items-center mt-4 md:mt-0">
+                        <div
+                            class="flex items-center justify-between border-2 border-gray-200 dark:border-gray-700 rounded-full px-2 py-1 bg-white dark:bg-background-dark shrink-0">
+                            <button
+                                class="text-gray-400 hover:text-primary transition-colors focus:outline-none p-2 material-icons text-sm">remove</button>
+                            <span class="font-bold select-none min-w-[3ch] text-center">2</span>
+                            <button
+                                class="text-gray-400 hover:text-primary transition-colors focus:outline-none p-2 material-icons text-sm">add</button>
+                        </div>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="col-span-2 hidden md:block text-right">
+                        <span class="font-display text-2xl">32,<span class="text-sm align-top">00 zł</span></span>
+                    </div>
+
+                    <!-- Remove Button -->
+                    <div
+                        class="col-span-1 flex justify-end md:justify-center mt-4 md:mt-0 absolute top-6 right-0 md:relative md:top-auto">
+                        <button
+                            class="text-gray-300 hover:text-red-500 focus:outline-none transition-colors group/delete">
+                            <span class="material-icons group-hover/delete:scale-110 transition-transform">close</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div
+                    class="grid grid-cols-1 md:grid-cols-12 gap-4 md:items-center py-6 border-b border-gray-200 dark:border-gray-800 group transition-all duration-300 hover:bg-white/50 dark:hover:bg-surface-dark/20 rounded-xl px-4 -mx-4">
+                    <!-- Product Info -->
+                    <div class="col-span-6 flex items-center gap-6">
+                        <div
+                            class="w-24 h-32 flex-shrink-0 bg-surface-light dark:bg-surface-dark rounded-xl flex items-center justify-center p-2 relative overflow-hidden group-hover:shadow-lg transition-all">
+                            <img src="imbryczek_bez.png" alt="Ciemne Piwo Bezalkoholowe"
+                                class="h-full w-auto object-contain animate-float" style="animation-delay: -1.5s;" />
+                        </div>
+                        <div>
+                            <span
+                                class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-1 block">Bezalkoholowe</span>
+                            <a href="#"
+                                class="font-display text-2xl uppercase text-text-main-light dark:text-text-main-dark hover:text-primary transition-colors block mb-1">
+                                Ciemne Bezalko
+                            </a>
+                            <p class="text-sm text-gray-500">Butelka 500ml</p>
+                            <p class="text-lg font-bold mt-2 md:hidden">14,00 zł</p>
+                        </div>
+                    </div>
+
+                    <!-- Quantity Adjuster -->
+                    <div class="col-span-3 flex md:justify-center items-center mt-4 md:mt-0">
+                        <div
+                            class="flex items-center justify-between border-2 border-gray-200 dark:border-gray-700 rounded-full px-2 py-1 bg-white dark:bg-background-dark shrink-0">
+                            <button
+                                class="text-gray-400 hover:text-primary transition-colors focus:outline-none p-2 material-icons text-sm">remove</button>
+                            <span class="font-bold select-none min-w-[3ch] text-center">1</span>
+                            <button
+                                class="text-gray-400 hover:text-primary transition-colors focus:outline-none p-2 material-icons text-sm">add</button>
+                        </div>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="col-span-2 hidden md:block text-right">
+                        <span class="font-display text-2xl">14,<span class="text-sm align-top">00 zł</span></span>
+                    </div>
+
+                    <!-- Remove Button -->
+                    <div
+                        class="col-span-1 flex justify-end md:justify-center mt-4 md:mt-0 absolute top-6 right-0 md:relative md:top-auto">
+                        <button
+                            class="text-gray-300 hover:text-red-500 focus:outline-none transition-colors group/delete">
+                            <span class="material-icons group-hover/delete:scale-110 transition-transform">close</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Continue Shopping -->
+                <div class="pt-8">
+                    <a href="code-shop.html"
+                        class="inline-flex items-center gap-2 text-primary font-bold hover:underline transition-all">
+                        <span class="material-icons text-sm">arrow_back</span>
+                        Kontynuuj Zakupy
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Right: Order Summary -->
+            <div class="lg:col-span-1 opacity-0 animate-fade-in-up" style="animation-delay: 0.2s;">
+                <div class="cart-glass-panel dark:bg-surface-dark/90 bg-white shadow-xl rounded-3xl p-8 sticky top-28">
+                    <h2 class="font-display text-3xl uppercase border-b border-gray-200 dark:border-gray-700 pb-4 mb-6">
+                        Podsumowanie</h2>
+
+                    <div class="space-y-4 text-sm font-medium">
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Wartość produktów</span>
+                            <span>46,00 zł</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Koszt dostawy</span>
+                            <span>Obliczana przy płatności</span>
+                        </div>
+                        <div class="flex justify-between pt-4 border-t border-gray-200 dark:border-gray-700">
+                            <span class="font-bold text-lg">Suma całkowita</span>
+                            <span class="font-display text-3xl text-primary">46,<span class="text-sm align-top">00
+                                    zł</span></span>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 space-y-4 text-sm text-gray-400">
+                        <p class="flex items-start gap-2">
+                            <span class="material-icons text-primary text-base mt-0.5">info</span>
+                            <span>Podatki i koszty przesyłki zostaną doliczone na etapie finalizacji zamówienia.</span>
+                        </p>
+
+                        <a id="checkout-btn" href="#"
+                            class="relative isolate overflow-hidden rounded-full font-bold uppercase tracking-widest inline-flex w-full items-center justify-center h-16 text-base focus-visible:outline-none bg-primary text-white border-2 border-primary group shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transition-all duration-200 ease-out active:scale-95"
+                            style="perspective: 1000px; will-change: transform;">
+
+                            <!-- SVG filter for noise -->
+                            <svg class="absolute hidden">
+                                <filter id="noiseFilterBtn">
+                                    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3"
+                                        stitchTiles="stitch" />
+                                    <feColorMatrix type="matrix"
+                                        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 15 -2" />
+                                    <feComposite operator="in" in2="SourceGraphic" result="monoNoise" />
+                                    <feBlend in="SourceGraphic" in2="monoNoise" mode="screen" />
+                                </filter>
+                            </svg>
+
+                            <span
+                                class="relative z-10 pointer-events-none flex items-center justify-center transition-all duration-300 group-hover:tracking-[0.1em] group-hover:scale-105 w-full">
+                                Przejdź do kasy
+                            </span>
+
+                            <div class="checkout-overlay absolute inset-0 z-20 flex items-center justify-center pointer-events-none select-none bg-[#ff8f40] text-white w-full h-full"
+                                style="clip-path: circle(0px at 50% 50%); -webkit-clip-path: circle(0px at 50% 50%); transition: clip-path 0.3s ease-out, -webkit-clip-path 0.3s ease-out;">
+                                <div class="absolute inset-0 opacity-20 mix-blend-overlay pointer-events-none"
+                                    style="filter: url(#noiseFilterBtn);"></div>
+                                <span
+                                    class="flex items-center justify-center transition-all duration-300 group-hover:tracking-[0.1em] group-hover:scale-105 font-bold uppercase tracking-widest text-base w-full">
+                                    Przejdź do kasy
+                                </span>
+                            </div>
+                        </a>
+
+                        <!-- Magnetic Button script for Checkout -->
+                        <script>
+                            document.addEventListener('DOMContentLoaded', () => {
+                                const btn = document.getElementById('checkout-btn');
+                                if (!btn) return;
+                                const overlay = btn.querySelector('.checkout-overlay');
+                                let isHovered = false;
+
+                                btn.addEventListener('mousemove', (e) => {
+                                    if (!isHovered) return;
+                                    const rect = btn.getBoundingClientRect();
+                                    const x = e.clientX - rect.left;
+                                    const y = e.clientY - rect.top;
+
+                                    const pullX = (x - rect.width / 2) * 0.05; // Less pull for a block button
+                                    const pullY = (y - rect.height / 2) * 0.05;
+
+                                    btn.style.transform = `translate(${pullX}px, ${pullY}px)`;
+                                    overlay.style.clipPath = `circle(150% at ${x}px ${y}px)`;
+                                    overlay.style.webkitClipPath = `circle(150% at ${x}px ${y}px)`;
+                                });
+
+                                btn.addEventListener('mouseenter', (e) => {
+                                    isHovered = true;
+                                    const rect = btn.getBoundingClientRect();
+                                    const x = e.clientX - rect.left;
+                                    const y = e.clientY - rect.top;
+
+                                    overlay.style.transition = 'clip-path 0.3s ease-out, -webkit-clip-path 0.3s ease-out';
+                                    overlay.style.clipPath = `circle(150% at ${x}px ${y}px)`;
+                                    overlay.style.webkitClipPath = `circle(150% at ${x}px ${y}px)`;
+
+                                    setTimeout(() => { if (isHovered) overlay.style.transition = 'none'; }, 300);
+                                });
+
+                                btn.addEventListener('mouseleave', () => {
+                                    isHovered = false;
+                                    btn.style.transform = 'translate(0px, 0px)';
+                                    overlay.style.transition = 'clip-path 0.3s ease-out, -webkit-clip-path 0.3s ease-out';
+                                    overlay.style.clipPath = 'circle(0px at 50% 50%)';
+                                    overlay.style.webkitClipPath = 'circle(0px at 50% 50%)';
+                                });
+                            });
+                        </script>
+
+                        <!-- Trust Features -->
+                        <div class="flex items-center justify-center gap-6 mt-8 opacity-60">
+                            <div class="flex items-center gap-1">
+                                <span class="material-icons text-lg">lock</span>
+                                <span class="text-xs font-semibold uppercase tracking-wider">Bezpieczna płatność</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span class="material-icons text-lg">shield</span>
+                                <span class="text-xs font-semibold uppercase tracking-wider">Gwarancja jakości</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-16 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-gray-800 pb-12 mb-12">
+                <div class="col-span-1">
+                    <img src="https://assets.untappd.com/site/brewery_logos/brewery-330806_5ff52.jpeg"
+                        alt="Browar Harpagan" class="h-16 w-auto object-contain invert grayscale" />
+                </div>
+                <div class="grid grid-cols-2 gap-8 col-span-2">
+                    <ul class="space-y-3">
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors"
+                                href="code.html">Browar</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors"
+                                href="code-shop.html">Sklep</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors" href="#">Współpraca</a>
+                        </li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors" href="#">Muzeum Piwa</a>
+                        </li>
+                    </ul>
+                    <ul class="space-y-3">
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors" href="#">Aktualności</a>
+                        </li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors" href="#">Wydarzenia</a>
+                        </li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors" href="#">Kontakt</a>
+                        </li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors" href="#">Punkty
+                                Sprzedaży</a></li>
+                    </ul>
+                </div>
+                <div class="col-span-1">
+                    <h4 class="font-display text-2xl uppercase mb-4">Aleja Pracy 8,<br />Dniepr</h4>
+                    <div class="flex gap-4 mt-6">
+                        <a class="w-10 h-10 rounded-full bg-gray-800 text-white flex items-center justify-center hover:bg-primary transition-colors"
+                            href="#"><span class="text-sm font-bold">IG</span></a>
+                        <a class="w-10 h-10 rounded-full bg-gray-800 text-white flex items-center justify-center hover:bg-primary transition-colors"
+                            href="#"><span class="text-sm font-bold">FB</span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-400">
+                <p>Nie sprzedajemy alkoholu nieletnim. Aby wejść na stronę, potwierdź swój wiek.</p>
+                <div
+                    class="mt-4 md:mt-0 font-display text-5xl text-white uppercase tracking-tighter opacity-20 select-none">
+                    Czy masz już 18 lat?
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
